@@ -14,10 +14,11 @@ from livekit.agents import (
 )
 from livekit.plugins import noise_cancellation, sarvam, silero
 from livekit.plugins.turn_detector.multilingual import MultilingualModel
+from livekit.plugins import openai
 
 logger = logging.getLogger("agent")
 
-load_dotenv(".env.local")
+load_dotenv(".env")
 
 
 class Assistant(Agent):
@@ -72,13 +73,13 @@ async def my_agent(ctx: JobContext):
         stt=sarvam.STT(language="en-IN", model="saaras:v3", mode="transcribe"),
         # A Large Language Model (LLM) is your agent's brain, processing user input and generating a response
         # See all available models at https://docs.livekit.io/agents/models/llm/
-        llm=inference.LLM(model="openai/gpt-4.1-mini"),
+        llm=openai.responses.LLM(model="gpt-4.1"),
         # Text-to-speech (TTS) is your agent's voice, turning the LLM's text into speech that the user can hear
         # Sarvam TTS: select a model/voice; adjust language and speaker to taste
         tts=sarvam.TTS(
             target_language_code="en-IN",
             model="bulbul:v2",
-            speaker="anushka",
+            speaker="karun",
             pace=1.0,
         ),
         # VAD and turn detection are used to determine when the user is speaking and when the agent should respond
@@ -93,7 +94,7 @@ async def my_agent(ctx: JobContext):
     # To use a realtime model instead of a voice pipeline, use the following session setup instead.
     # (Note: This is for the OpenAI Realtime API. For other providers, see https://docs.livekit.io/agents/models/realtime/))
     # 1. Install livekit-agents[openai]
-    # 2. Set OPENAI_API_KEY in .env.local
+    # 2. Set OPENAI_API_KEY in .env
     # 3. Add `from livekit.plugins import openai` to the top of this file
     # 4. Use the following session setup instead of the version above
     # session = AgentSession(
