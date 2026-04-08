@@ -1,11 +1,10 @@
 import pytest
 from livekit.agents import AgentSession, inference, llm
-from livekit.plugins import openai
 from agent import Assistant
 
 
 def _llm() -> llm.LLM:
-    return openai.responses.LLM(model="gpt-4.1")
+    return inference.LLM(model="openai/gpt-4.1-mini")
 
 
 @pytest.mark.asyncio

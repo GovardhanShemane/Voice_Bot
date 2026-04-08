@@ -14,7 +14,6 @@ from livekit.agents import (
 )
 from livekit.plugins import noise_cancellation, sarvam, silero
 from livekit.plugins.turn_detector.multilingual import MultilingualModel
-from livekit.plugins import openai
 
 logger = logging.getLogger("agent")
 
@@ -73,7 +72,7 @@ async def my_agent(ctx: JobContext):
         stt=sarvam.STT(language="en-IN", model="saaras:v3", mode="transcribe"),
         # A Large Language Model (LLM) is your agent's brain, processing user input and generating a response
         # See all available models at https://docs.livekit.io/agents/models/llm/
-        llm=openai.responses.LLM(model="gpt-4.1"),
+        llm=inference.LLM(model="openai/gpt-4.1-mini"),
         # Text-to-speech (TTS) is your agent's voice, turning the LLM's text into speech that the user can hear
         # Sarvam TTS: select a model/voice; adjust language and speaker to taste
         tts=sarvam.TTS(
