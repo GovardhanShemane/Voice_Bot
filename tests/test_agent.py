@@ -1,10 +1,19 @@
+import os
 import pytest
-from livekit.agents import AgentSession, inference, llm
+from livekit.agents import AgentSession, llm
+from livekit.plugins import openai
+from dotenv import load_dotenv
 from agent import Assistant
 
+load_dotenv(".env")
 
 def _llm() -> llm.LLM:
-    return inference.LLM(model="openai/gpt-4.1-mini")
+    return openai.LLM.with_azure(
+            azure_deployment=os.environ["AZURE_DEPLOYMENT_NAME"],
+            azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"], # or AZURE_OPENAI_ENDPOINT
+            api_key=os.environ["AZURE_OPENAI_API_KEY"], # or AZURE_OPENAI_API_KEY
+            api_version=os.environ["OPENAI_API_VERSION"]
+    )
 
 
 @pytest.mark.asyncio
